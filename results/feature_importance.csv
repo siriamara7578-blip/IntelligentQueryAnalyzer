@@ -1,0 +1,9 @@
+Feature,Importance
+Query Length,0.9662138
+Planning Time,0.029024675
+Number of Joins,0.004761491
+Number of WHERE,0.0
+Number of GROUP BY,0.0
+Number of ORDER BY,0.0
+Number of Aggregations,0.0
+Number of Tables,0.0

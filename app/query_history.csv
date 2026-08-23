@@ -1,0 +1,24 @@
+query,actual_time_ms,predicted_time_ms,anomaly_status
+SELECT * FROM learners;,2.1,25.26,PERFORMANCE ANOMALY DETECTED
+SELECT * FROM learners WHERE department = 'Computer Science';,1.23,39.37,PERFORMANCE ANOMALY DETECTED
+SELECT COUNT(*) FROM enrollments;,15.12,25.26,PERFORMANCE ANOMALY DETECTED
+"SELECT course_id, AVG(grade)
+FROM enrollments
+GROUP BY course_id;",51.05,39.37,PERFORMANCE ANOMALY DETECTED
+"SELECT *
+FROM learners l
+JOIN enrollments e
+ON l.learner_id = e.learner_id;",45.48,13.59,PERFORMANCE ANOMALY DETECTED
+"SELECT *
+FROM learners
+WHERE department = 'Computer Science';",1.5,39.37,PERFORMANCE ANOMALY DETECTED
+"SELECT *
+FROM learners
+WHERE department = 'Computer Science';",1.81,39.37,PERFORMANCE ANOMALY DETECTED
+"SELECT *
+FROM learners
+WHERE department = 'Computer Science';",0.84,39.37,PERFORMANCE ANOMALY DETECTED
+"SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public';",1.47,0,PERFORMANCE ANOMALY DETECTED
+SELECT * FROM learners;,0.9,25.26,PERFORMANCE ANOMALY DETECTED

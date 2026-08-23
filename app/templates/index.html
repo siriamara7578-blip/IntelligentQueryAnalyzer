@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Intelligent Query Performance Analyzer
+    </title>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f4f6f8;
+
+            color: #1f2937;
+        }
+
+
+        /* =================================================
+           HEADER
+        ================================================= */
+
+        .header {
+
+            background: #111827;
+
+            color: white;
+
+            padding: 30px 20px;
+
+            text-align: center;
+        }
+
+
+        .header h1 {
+
+            margin: 0 0 10px 0;
+
+            font-size: 32px;
+        }
+
+
+        .header p {
+
+            margin: 0;
+
+            font-size: 16px;
+        }
+
+
+        /* =================================================
+           CONTAINER
+        ================================================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1250px;
+
+            margin: 30px auto;
+        }
+
+
+        /* =================================================
+           CARD
+        ================================================= */
+
+        .card {
+
+            background: white;
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 2px 10px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.08
+                );
+        }
+
+
+        .card h2 {
+
+            margin-top: 0;
+
+            color: #111827;
+        }
+
+
+        /* =================================================
+           MODEL PERFORMANCE
+        ================================================= */
+
+        .model-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 15px;
+        }
+
+
+        .model-table th {
+
+            background: #111827;
+
+            color: white;
+
+            padding: 14px;
+
+            text-align: left;
+        }
+
+
+        .model-table td {
+
+            padding: 14px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+
+        .model-table tr:hover {
+
+            background: #f9fafb;
+        }
+
+
+        /* =================================================
+           STATISTICS
+        ================================================= */
+
+        .results {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            margin-top: 20px;
+        }
+
+
+        .metric {
+
+            background: #eef2ff;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            text-align: center;
+        }
+
+
+        .metric p {
+
+            margin:
+                0 0 10px 0;
+
+            color: #4b5563;
+
+            font-size: 14px;
+        }
+
+
+        .metric h2 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+            color: #111827;
+        }
+
+
+        /* =================================================
+           QUERY FORM
+        ================================================= */
+
+        textarea {
+
+            width: 100%;
+
+            min-height: 190px;
+
+            padding: 15px;
+
+            border:
+                1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-family:
+                Consolas,
+                monospace;
+
+            font-size: 15px;
+
+            resize: vertical;
+        }
+
+
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #2563eb;
+        }
+
+
+        button {
+
+            margin-top: 15px;
+
+            padding:
+                13px 28px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 7px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+
+        button:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        /* =================================================
+           STATUS
+        ================================================= */
+
+        .status {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            background: #ecfdf5;
+
+            color: #065f46;
+
+            font-weight: bold;
+
+            text-align: center;
+        }
+
+
+        .anomaly {
+
+            margin-top: 15px;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            background: #fff7ed;
+
+            color: #9a3412;
+
+            font-weight: bold;
+
+            text-align: center;
+        }
+
+
+        /* =================================================
+           GRAPH
+        ================================================= */
+
+        .chart-container {
+
+            width: 100%;
+
+            height: 400px;
+
+            margin-top: 20px;
+        }
+
+
+        /* =================================================
+           HISTORY
+        ================================================= */
+
+        .history-container {
+
+            overflow-x: auto;
+        }
+
+
+        .history-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 15px;
+        }
+
+
+        .history-table th {
+
+            background: #eef2ff;
+
+            padding: 12px;
+
+            text-align: left;
+
+            border-bottom:
+                2px solid #d1d5db;
+        }
+
+
+        .history-table td {
+
+            padding: 12px;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+
+        .query-cell {
+
+            font-family:
+                Consolas,
+                monospace;
+
+            max-width: 450px;
+
+            word-break: break-word;
+        }
+
+
+        /* =================================================
+           RECOMMENDATIONS
+        ================================================= */
+
+        .recommendations li {
+
+            margin-bottom: 12px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =================================================
+           EXECUTION PLAN
+        ================================================= */
+
+        .plan-section {
+
+            margin-top: 20px;
+        }
+
+
+        .plan-box {
+
+            background: #111827;
+
+            color: white;
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            overflow-x: auto;
+
+            white-space: pre-wrap;
+
+            font-family:
+                Consolas,
+                monospace;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =================================================
+           ERROR
+        ================================================= */
+
+        .error {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            padding: 20px;
+
+            border-radius: 8px;
+        }
+
+
+        /* =================================================
+           FOOTER
+        ================================================= */
+
+        .footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 800px) {
+
+            .results {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .results {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .header h1 {
+
+                font-size: 24px;
+            }
+
+
+            .container {
+
+                width: 95%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<div class="header">
+
+    <h1>
+        Intelligent Query Performance Analyzer
+    </h1>
+
+    <p>
+        ML-Based SQL Performance Prediction
+        and Anomaly Detection
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     MODEL PERFORMANCE
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        Machine Learning Model Performance
+    </h2>
+
+
+    {% if model_performance %}
+
+    <div class="history-container">
+
+        <table class="model-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Model
+                    </th>
+
+                    <th>
+                        MAE
+                    </th>
+
+                    <th>
+                        RMSE
+                    </th>
+
+                    <th>
+                        R² Score
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for model in model_performance %}
+
+                <tr>
+
+                    <td>
+                        {{ model.Model }}
+                    </td>
+
+                    <td>
+                        {{ model.MAE }} ms
+                    </td>
+
+                    <td>
+                        {{ model.RMSE }} ms
+                    </td>
+
+                    <td>
+                        {{ model.R2 }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <p>
+        Model performance results are not available yet.
+    </p>
+
+    <p>
+        Run:
+    </p>
+
+    <pre>
+python scripts/model_comparison.py
+    </pre>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     WORKLOAD STATISTICS
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        Database Workload Statistics
+    </h2>
+
+
+    <div class="results">
+
+
+        <div class="metric">
+
+            <p>
+                Total Queries
+            </p>
+
+            <h2>
+                {{ statistics.total_queries }}
+            </h2>
+
+        </div>
+
+
+        <div class="metric">
+
+            <p>
+                Average Execution Time
+            </p>
+
+            <h2>
+                {{ statistics.average_time }}
+                ms
+            </h2>
+
+        </div>
+
+
+        <div class="metric">
+
+            <p>
+                Fastest Query
+            </p>
+
+            <h2>
+                {{ statistics.fastest_query }}
+                ms
+            </h2>
+
+        </div>
+
+
+        <div class="metric">
+
+            <p>
+                Slowest Query
+            </p>
+
+            <h2>
+                {{ statistics.slowest_query }}
+                ms
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="anomaly">
+
+        Total Anomalies Detected:
+
+        {{ statistics.anomalies }}
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PERFORMANCE GRAPH
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        Actual vs Predicted Query Performance
+    </h2>
+
+
+    {% if history %}
+
+    <div class="chart-container">
+
+        <canvas id="performanceChart"></canvas>
+
+    </div>
+
+
+    {% else %}
+
+    <p>
+        Analyze queries to generate the graph.
+    </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     SQL ANALYZER
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        SQL Query Analyzer
+    </h2>
+
+
+    <p>
+        Enter a PostgreSQL SQL query below.
+    </p>
+
+
+    <form method="POST">
+
+
+        <textarea
+            name="query"
+            placeholder="Example:
+
+SELECT *
+FROM learners
+WHERE department = 'CSE';"
+            required
+        ></textarea>
+
+
+        <button type="submit">
+
+            Analyze Query
+
+        </button>
+
+
+    </form>
+
+</div>
+
+
+<!-- =====================================================
+     ERROR
+===================================================== -->
+
+{% if result and result.error %}
+
+<div class="card error">
+
+    <h2>
+        Error
+    </h2>
+
+    <p>
+        {{ result.error }}
+    </p>
+
+</div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     ANALYSIS RESULTS
+===================================================== -->
+
+{% if result and not result.error %}
+
+
+<div class="card">
+
+    <h2>
+        Query Performance Analysis
+    </h2>
+
+
+    <div class="results">
+
+
+        <div class="metric">
+
+            <p>
+                Predicted Execution Time
+            </p>
+
+            <h2>
+                {{ result.predicted }}
+                ms
+            </h2>
+
+        </div>
+
+
+        <div class="metric">
+
+            <p>
+                Actual Execution Time
+            </p>
+
+            <h2>
+                {{ result.actual }}
+                ms
+            </h2>
+
+        </div>
+
+
+        <div class="metric">
+
+            <p>
+                Prediction Difference
+            </p>
+
+            <h2>
+                {{ result.difference }}
+                ms
+            </h2>
+
+        </div>
+
+
+        <div class="metric">
+
+            <p>
+                Planning Time
+            </p>
+
+            <h2>
+                {{ result.planning_time }}
+                ms
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="status">
+
+        {{ result.status }}
+
+    </div>
+
+
+    <div class="anomaly">
+
+        {{ result.anomaly }}
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RECOMMENDATIONS
+===================================================== -->
+
+<div class="card recommendations">
+
+    <h2>
+        SQL Optimization Recommendations
+    </h2>
+
+
+    {% if result.recommendations %}
+
+    <ul>
+
+        {% for recommendation in result.recommendations %}
+
+        <li>
+            {{ recommendation }}
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+
+    {% else %}
+
+    <p>
+        No recommendations available.
+    </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     EXECUTION PLAN
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        PostgreSQL Execution Plan
+    </h2>
+
+
+    <div class="plan-section">
+
+        <h3>
+            Scan Type
+        </h3>
+
+
+        {% if result.scan_types %}
+
+        <ul>
+
+            {% for scan in result.scan_types %}
+
+            <li>
+                {{ scan }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+            No scan type detected.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="plan-section">
+
+        <h3>
+            Join Type
+        </h3>
+
+
+        {% if result.join_types %}
+
+        <ul>
+
+            {% for join in result.join_types %}
+
+            <li>
+                {{ join }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+            No join operation detected.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="plan-section">
+
+        <h3>
+            Complete Execution Plan
+        </h3>
+
+
+        <div class="plan-box">
+
+{{ result.execution_plan }}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endif %}
+
+
+<!-- =====================================================
+     QUERY HISTORY
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        Query History
+    </h2>
+
+
+    {% if history %}
+
+    <div class="history-container">
+
+        <table class="history-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Query
+                    </th>
+
+                    <th>
+                        Actual Time
+                    </th>
+
+                    <th>
+                        Predicted Time
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for row in history %}
+
+                <tr>
+
+                    <td class="query-cell">
+
+                        {{ row.query }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ row.actual_time_ms }}
+                        ms
+
+                    </td>
+
+
+                    <td>
+
+                        {{ row.predicted_time_ms }}
+                        ms
+
+                    </td>
+
+
+                    <td>
+
+                        {{ row.anomaly_status }}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <p>
+        No queries have been analyzed yet.
+    </p>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =====================================================
+     ABOUT PROJECT
+===================================================== -->
+
+<div class="card">
+
+    <h2>
+        About the Project
+    </h2>
+
+
+    <ul>
+
+        <li>
+            PostgreSQL database workload analysis
+        </li>
+
+        <li>
+            SQL query feature extraction
+        </li>
+
+        <li>
+            Machine learning execution-time prediction
+        </li>
+
+        <li>
+            XGBoost performance prediction
+        </li>
+
+        <li>
+            Isolation Forest anomaly detection
+        </li>
+
+        <li>
+            PostgreSQL EXPLAIN ANALYZE
+        </li>
+
+        <li>
+            SQL optimization recommendations
+        </li>
+
+        <li>
+            Query history tracking
+        </li>
+
+        <li>
+            Actual vs predicted performance visualization
+        </li>
+
+        <li>
+            Model comparison using MAE, RMSE and R²
+        </li>
+
+    </ul>
+
+</div>
+
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="footer">
+
+    Intelligent Query Performance Analyzer
+
+</div>
+
+
+<!-- =====================================================
+     CHART JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    const chartLabels =
+        {{ chart_labels | tojson }};
+
+
+    const actualTimes =
+        {{ actual_times | tojson }};
+
+
+    const predictedTimes =
+        {{ predicted_times | tojson }};
+
+
+    if (
+        chartLabels.length > 0
+    ) {
+
+
+        const canvas =
+            document.getElementById(
+                "performanceChart"
+            );
+
+
+        new Chart(
+
+            canvas,
+
+            {
+
+                type: "line",
+
+
+                data: {
+
+                    labels:
+                        chartLabels,
+
+
+                    datasets: [
+
+                        {
+
+                            label:
+                                "Actual Execution Time (ms)",
+
+                            data:
+                                actualTimes,
+
+                            borderWidth: 2,
+
+                            tension: 0.3,
+
+                            fill: false
+
+                        },
+
+
+                        {
+
+                            label:
+                                "Predicted Execution Time (ms)",
+
+                            data:
+                                predictedTimes,
+
+                            borderWidth: 2,
+
+                            tension: 0.3,
+
+                            fill: false
+
+                        }
+
+                    ]
+
+                },
+
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Execution Time (ms)"
+
+                            }
+
+                        },
+
+
+                        x: {
+
+                            title: {
+
+                                display: true,
+
+                                text:
+                                    "Queries"
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

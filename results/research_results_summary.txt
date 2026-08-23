@@ -1,0 +1,46 @@
+INTELLIGENT QUERY PERFORMANCE ANALYZER
+RESEARCH RESULTS SUMMARY
+============================================================
+
+DATASET
+------------------------------------------------------------
+Total Queries: 54
+
+MODEL COMPARISON
+------------------------------------------------------------
+            Model     MAE     RMSE     R2
+Linear Regression 45.7214 117.9389 0.8463
+    Random Forest 54.3025 132.1612 0.8070
+          XGBoost 43.2348 116.9575 0.8489
+
+BEST PERFORMING MODEL
+------------------------------------------------------------
+Model: XGBoost
+MAE: 43.2348 ms
+RMSE: 116.9575 ms
+R2 Score: 0.8489
+
+PREDICTION ANALYSIS
+------------------------------------------------------------
+Average Actual Execution Time: 219.6477 ms
+Average Predicted Execution Time: 238.4982 ms
+Average Absolute Prediction Error: 43.2348 ms
+
+FEATURE IMPORTANCE
+------------------------------------------------------------
+Query Length: 0.966214
+Planning Time: 0.029025
+Number of Joins: 0.004761
+Number of WHERE: 0.0
+Number of GROUP BY: 0.0
+Number of ORDER BY: 0.0
+Number of Aggregations: 0.0
+Number of Tables: 0.0
+
+RESEARCH INTERPRETATION
+------------------------------------------------------------
+The experimental results compare Linear Regression, Random Forest, and XGBoost for SQL execution-time prediction.
+
+The model with the lowest MAE is considered the best-performing model for execution-time prediction.
+
+Feature importance analysis identifies the SQL query characteristics that contribute most strongly to predicted query execution time.

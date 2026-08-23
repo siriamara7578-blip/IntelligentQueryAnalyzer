@@ -1,0 +1,2428 @@
+query_id,query,planning_time_ms,execution_time_ms
+1,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",15.328,415.454
+2,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.225,31.783
+3,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.57,64.469
+4,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",3.335,73.428
+5,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.16,27.506
+6,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.096,73.164
+7,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.35,44.197
+8,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.185,19.609
+9,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.303,268.843
+10,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.445,25.366
+11,"SELECT *
+FROM enrollments
+WHERE grade > 80;",0.109,9.174
+12,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.067,18.331
+13,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.39,46.806
+14,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.083,54.96
+15,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.08,52.682
+16,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.137,21.471
+17,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.245,47.963
+18,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.186,40.821
+19,"SELECT *
+FROM enrollments
+WHERE grade > 90;",0.115,8.75
+20,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.079,23.213
+21,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.107,25.411
+22,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.572,57.608
+23,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.111,20.158
+24,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.443,304.123
+25,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.344,276.068
+26,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.305,25.006
+27,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.23,23.022
+28,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.577,44.718
+29,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.23,46.4
+30,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.253,45.841
+31,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.266,274.952
+32,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.399,33.717
+33,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.403,275.115
+34,"SELECT *
+FROM learners
+WHERE department = 'Mechanical'
+AND year_level = 3;",0.062,0.508
+35,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.077,93.307
+36,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.3,935.343
+37,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.42,79.307
+38,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.246,148.931
+39,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.125,87.363
+40,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",1.04,983.407
+41,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.133,89.762
+42,"SELECT *
+FROM learners
+WHERE department = 'Information Technology'
+AND year_level = 4;",0.138,0.946
+43,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.16,69.643
+44,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.102,85.269
+45,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.165,91.221
+46,"SELECT *
+FROM learners
+WHERE department = 'Electronics'
+AND year_level = 4;",0.207,2.497
+47,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",1.141,143.145
+48,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.111,48.216
+49,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.5,133.313
+50,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.935,156.281
+51,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.359,883.606
+52,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.667,105.084
+53,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.286,91.531
+54,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.301,137.114
+55,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.278,73.47
+56,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.306,137.745
+57,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.154,87.275
+58,"SELECT *
+FROM learners
+WHERE department = 'Computer Science'
+AND year_level = 1;",0.062,0.529
+59,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.204,200.597
+60,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.126,62.747
+61,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.076,90.442
+62,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.104,77.467
+63,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.112,71.956
+64,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.068,56.466
+65,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.137,64.659
+66,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.131,75.393
+67,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.396,138.067
+68,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.156,90.715
+69,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.298,122.585
+70,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.109,56.257
+71,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.522,173.159
+72,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.386,790.237
+73,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.275,134.581
+74,"SELECT *
+FROM learners
+WHERE department = 'Civil'
+AND year_level = 3;",0.117,1.924
+75,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.212,72.542
+76,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.235,136.698
+77,"SELECT *
+FROM learners
+WHERE department = 'Electronics'
+AND year_level = 2;",0.078,0.619
+78,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.229,78.455
+79,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.994,830.759
+80,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.244,75.489
+81,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.096,73.811
+82,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.249,136.585
+83,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.342,80.173
+84,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.121,52.999
+85,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.501,110.903
+86,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.383,121.464
+87,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.371,893.925
+88,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.441,800.324
+89,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.539,68.935
+90,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.126,88.559
+91,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.114,52.578
+92,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.345,780.39
+93,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.597,937.259
+94,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.63,964.462
+95,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.191,81.049
+96,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.064,48.447
+97,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.721,187.197
+98,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.137,86.738
+99,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.3,187.627
+100,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.083,51.415
+101,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.136,84.282
+102,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.34,68.765
+103,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.503,856.518
+104,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.668,114.851
+105,"SELECT *
+FROM courses
+WHERE credits = 3;",0.099,0.061
+106,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.103,65.951
+107,"SELECT *
+FROM courses
+WHERE credits = 2;",0.081,0.102
+108,"SELECT *
+FROM learners
+WHERE department = 'Information Technology'
+AND year_level = 2;",0.076,1.223
+109,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",1.037,889.991
+110,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.442,174.86
+111,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.416,191.055
+112,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.487,209.057
+113,"SELECT *
+FROM learners
+WHERE department = 'Mechanical'
+AND year_level = 1;",0.072,0.57
+114,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.972,211.206
+115,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.43,198.645
+116,"SELECT *
+FROM learners
+WHERE department = 'Computer Science'
+AND year_level = 2;",0.328,2.685
+117,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.231,919.051
+118,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.316,88.476
+119,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.375,83.651
+120,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.243,164.362
+121,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.126,63.425
+122,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.16,69.575
+123,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.16,91.732
+124,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.234,967.429
+125,"SELECT *
+FROM learners
+WHERE department = 'Civil'
+AND year_level = 1;",0.274,2.203
+126,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.891,948.639
+127,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.481,199.199
+128,"SELECT *
+FROM learners
+WHERE department = 'Computer Science'
+AND year_level = 4;",0.127,1.373
+129,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.135,75.439
+130,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.269,953.548
+131,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.137,67.328
+132,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.219,87.298
+133,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.255,77.654
+134,"SELECT *
+FROM learners
+WHERE department = 'Information Technology'
+AND year_level = 3;",0.072,0.692
+135,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.533,91.554
+136,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.361,93.71
+137,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.108,67.001
+138,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.389,846.763
+139,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.311,83.625
+140,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.43,964.318
+141,"SELECT *
+FROM enrollments
+WHERE grade > 50;",0.146,35.462
+142,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.354,81.974
+143,"SELECT *
+FROM learners
+WHERE department = 'Mechanical'
+AND year_level = 4;",0.083,0.775
+144,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.201,137.197
+145,"SELECT *
+FROM courses
+WHERE credits = 5;",0.115,0.152
+146,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.241,152.577
+147,"SELECT *
+FROM courses
+WHERE credits = 4;",0.089,0.114
+148,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.26,903.664
+149,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.444,140.14
+150,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.089,160.722
+151,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.286,960.939
+152,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.406,84.235
+153,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.101,78.192
+154,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.134,83.708
+155,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.451,136.355
+156,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.239,170.545
+157,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.07,38.629
+158,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.297,129.87
+159,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.433,969.851
+160,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.585,958.033
+161,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.193,90.564
+162,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.079,72.847
+163,"SELECT *
+FROM learners
+WHERE department = 'Information Technology'
+AND year_level = 1;",0.082,0.707
+164,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.103,79.71
+165,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.164,86.25
+166,"SELECT *
+FROM learners
+WHERE department = 'Mechanical'
+AND year_level = 2;",0.076,0.684
+167,"SELECT *
+FROM enrollments
+WHERE grade > 60;",0.082,28.55
+168,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.184,85.001
+169,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.077,69.732
+170,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.569,200.815
+171,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.15,87.589
+172,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.453,190.368
+173,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.355,205.217
+174,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.223,81.526
+175,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.418,178.772
+176,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.219,185.975
+177,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.084,77.803
+178,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.072,70.852
+179,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.252,181.605
+180,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.432,170.329
+181,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.176,136.609
+182,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.308,942.959
+183,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.525,193.67
+184,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.418,930.938
+185,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.426,130.753
+186,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.236,70.395
+187,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.348,83.887
+188,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.304,80.95
+189,"SELECT *
+FROM learners
+WHERE department = 'Electronics'
+AND year_level = 3;",0.114,1.285
+190,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.601,133.38
+191,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.247,108.528
+192,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.105,52.166
+193,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.307,193.587
+194,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.237,188.598
+195,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.087,66.622
+196,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.47,969.314
+197,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.528,123.957
+198,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.558,908.686
+199,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.665,137.034
+200,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.394,153.553
+201,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.124,73.725
+202,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.453,974.093
+203,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.641,909.089
+204,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.252,76.746
+205,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.848,194.771
+206,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.644,189.865
+207,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.131,158.533
+208,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.114,71.849
+209,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.086,74.067
+210,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.405,85.328
+211,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.918,189.814
+212,"SELECT *
+FROM learners
+WHERE department = 'Computer Science'
+AND year_level = 3;",0.218,2.45
+213,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",1.0,960.848
+214,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.152,76.188
+215,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.174,65.924
+216,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.374,933.239
+217,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.338,144.985
+218,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.423,120.945
+219,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.29,929.01
+220,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.178,71.561
+221,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.259,82.119
+222,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.112,68.147
+223,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.224,82.461
+224,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.269,131.204
+225,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.138,74.94
+226,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.824,224.385
+227,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.147,87.263
+228,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.157,72.471
+229,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.118,73.908
+230,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.103,67.081
+231,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.088,58.307
+232,"SELECT *
+FROM learners
+WHERE department = 'Electronics'
+AND year_level = 1;",0.073,0.638
+233,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.624,912.438
+234,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",1.243,202.584
+235,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.242,68.77
+236,"SELECT *
+FROM learners
+WHERE department = 'Civil'
+AND year_level = 4;",0.129,1.307
+237,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.356,72.98
+238,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.109,79.607
+239,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.094,86.853
+240,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.51,140.309
+241,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.085,94.485
+242,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.103,72.474
+243,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.221,186.905
+244,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.123,78.289
+245,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.726,134.712
+246,"SELECT *
+FROM learners
+WHERE department = 'Civil'
+AND year_level = 2;",0.065,0.537
+247,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.352,120.667
+248,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.102,60.668
+249,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.076,62.279
+250,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.295,132.51
+251,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.155,83.8
+252,"SELECT *
+FROM enrollments
+WHERE grade > 70;",0.116,30.529
+253,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.276,178.022
+254,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.15,80.96
+255,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.25,189.329
+256,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.308,141.149
+257,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.137,86.936
+258,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.136,75.237
+259,"SELECT
+    course_id,
+    AVG(grade) AS average_grade,
+    COUNT(*) AS total_students
+FROM enrollments
+GROUP BY course_id;",0.068,60.885
+260,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.239,141.972
+261,"SELECT
+    l.learner_name,
+    c.course_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id;",0.227,138.19
+262,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.123,79.638
+263,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",0.962,928.608
+264,"SELECT
+    l.department,
+    c.course_name,
+    i.instructor_name,
+    AVG(e.grade) AS average_grade,
+    COUNT(e.enrollment_id) AS total_enrollments
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id
+GROUP BY
+    l.department,
+    c.course_name,
+    i.instructor_name
+ORDER BY average_grade DESC;",1.252,926.975
+265,"SELECT
+    l.learner_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id;",0.175,90.178
+266,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.151,84.228
+267,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.648,186.903
+268,"SELECT
+    l.learner_name,
+    c.course_name,
+    i.instructor_name,
+    e.grade
+FROM learners l
+JOIN enrollments e
+    ON l.learner_id = e.learner_id
+JOIN courses c
+    ON e.course_id = c.course_id
+JOIN instructors i
+    ON e.instructor_id = i.instructor_id;",0.383,198.039
+269,"SELECT
+    assessment_type,
+    AVG(score) AS average_score,
+    MAX(score) AS maximum_score,
+    MIN(score) AS minimum_score
+FROM assessments
+GROUP BY assessment_type;",0.145,101.385
